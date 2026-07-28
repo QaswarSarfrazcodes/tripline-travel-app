@@ -1,155 +1,231 @@
-<div align="center">
+# 🧭 Tripline — Smart AI Travel Ecosystem
 
-<img src="assets/images/logo.png" alt="Tripline Logo" width="120" height="120" style="border-radius: 24px"/>
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
+[![State Management](https://img.shields.io/badge/State-Provider-blue)](https://pub.dev/packages/provider)
+[![Backend](https://img.shields.io/badge/Backend-Supabase-green?logo=supabase)](https://supabase.com)
+[![AI Engine](https://img.shields.io/badge/AI-Groq%20Llama%203.3%2070B-orange?logo=meta)](https://console.groq.com)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL%20RLS-blue?logo=postgresql)](https://postgresql.org)
+[![License](https://img.shields.io/badge/License-Proprietary-red)]()
 
-# 🧭 Tripline
-
-### *Your World. Your Way.*
-
-**AI-Powered Travel Discovery & Smart Trip Planning Mobile Application**
-
-<br/>
-
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Supabase](https://img.shields.io/badge/Supabase-Free_Tier-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Groq](https://img.shields.io/badge/Groq-Llama_3.3_70B-F55036?style=for-the-badge&logo=meta&logoColor=white)](https://console.groq.com)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-brightgreen?style=for-the-badge&logo=android&logoColor=white)](https://flutter.dev)
-
-<br/>
-
-> Discover world-class destinations, save your favorites, collaborate with travel buddies,
-> track trip expenses, and let AI plan your perfect journey — all on **100% free services**.
-
-<br/>
-
-[✨ Features](#-features) &nbsp;•&nbsp;
-[🛠️ Tech Stack](#️-tech-stack) &nbsp;•&nbsp;
-[🚀 Getting Started](#-getting-started) &nbsp;•&nbsp;
-[📁 Project Structure](#-project-structure) &nbsp;•&nbsp;
-[🖥️ Web Admin Dashboard](#%EF%B8%8F-web-admin-dashboard) &nbsp;•&nbsp;
-[👥 Team](#-team)
-
-</div>
+A state-of-the-art, production-ready cross-platform travel application ecosystem. Tripline provides 8 core intelligent travel planning features, user authentication with brute-force protection, cloud-synced favorites, interactive offline map tiles, digital travel journaling, expense cost-splitting, trip buddy matching, and a Web Admin Dashboard for moderation and system audit logging.
 
 ---
 
-## 📖 About The Project
+## 📸 Core Features Overview
 
-**Tripline** (formerly VistaVoyage) is a comprehensive, production-ready cross-platform travel application built with **Flutter** and **Supabase**. It empowers travelers to discover global destinations, create smart trip itineraries, track travel budgets/expenses, interact with a local Q&A board, and generate instant AI travel blueprints powered by **Groq Llama 3.3 70B**.
+### 1. 🤖 AI Itinerary Generator (Groq Llama 3.3 70B)
+- Generates instant multi-day travel itineraries based on selected destinations and travel style (Budget, Luxury, Family, Adventure).
+- Includes an interactive, context-aware 24/7 AI travel assistant with quick-prompt chips.
 
-The application ecosystem consists of two key components:
-1. **Tripline Mobile App**: Flutter mobile application for travelers.
-2. **Tripline Web Admin Dashboard**: Flutter Web application for moderation, destination management, hidden gem approvals, and audit logging.
+### 2. 🧳 Trip Planner & Expense Tracker
+- Allows users to create custom trip itineraries, group multiple destinations, and log expenses by category (Food, Transport, Lodging, Activities).
+- Calculates total trip expenditure and compares spending against destination average budget benchmarks.
 
----
+### 3. 📖 Digital Travel Journal
+- Enables travelers to create journal entries with notes and photo links for each stop during a trip.
+- Includes social share integration to export formatted journal summaries to friends and social apps.
 
-## ✨ Features
+### 4. 🛂 Travel Requirements & Visa Assistant
+- Evaluates origin-to-destination passport requirements and alerts travelers to required visas or entry forms.
+- Features intelligent domestic travel detection (e.g., Pakistan → Pakistan) to automatically confirm visa-free domestic travel.
 
-### 🔐 Authentication & Security
-- Email & password registration with strong password enforcement (8+ chars, uppercase, digit).
-- Supabase Authentication with persistent session auto-login.
-- Client-side login lockout protection against brute-force attempts (5 failed attempts trigger lock).
-- Admin privilege guard protecting moderation routes.
+### 5. 👥 Trip Buddy Matchmaker
+- Matches travelers planning to visit the same destination during overlapping date ranges.
+- Filters and displays user profiles with contact options to connect before or during trips.
 
-### 🌍 Destination Discovery & Interactive Features
-- Paginated destination feed with live search & category filters (City, Mountain, Beach, Historic).
-- **Travel Requirements Check**: Smart origin-to-destination visa check (includes automatic handling for domestic travel like Pakistan → Pakistan).
-- **Audio Tour Guide**: Built-in audio guide narration for destination highlights.
-- **Local Weather & Air Quality**: Real-time temperature, condition, and AQI snapshot.
-- **Currency Converter**: Instant budget conversion (USD to PKR, EUR, GBP, JPY, AED, INR).
+### 6. 📱 QR Code Trip Export & Import
+- Generates custom QR codes for any user trip.
+- Enables instant peer-to-peer trip importing via QR scanning without manual data entry.
 
-### 🧳 Trip Management & Collaboration
-- **Trip Planner & Itinerary Builder**: Group destinations into custom trips.
-- **Expense Tracking & Cost Splitting**: Track spending per trip with category breakdown and budget progress.
-- **Digital Travel Journal**: Log notes and memory photos per trip stop, shareable via social apps.
-- **Trip Buddy Matching**: Find fellow travelers visiting the same destination during matching date ranges.
-- **QR Code Trip Sharing**: Export and import trips via instant QR code scanning.
+### 7. 💬 Ask Locals Q&A Board & Community Hidden Gems
+- Community board for travelers to ask questions and receive crowd-sourced answers from locals.
+- Allows users to submit secret spots (Hidden Gems) which route through an Admin Moderation workflow before public display.
 
-### 🤖 AI Travel Blueprint & Assistants
-- **AI Itinerary Generator**: Custom 3-day or multi-day trip blueprints powered by Groq Llama 3.3 70B.
-- **Free-Form AI Travel Q&A**: Interactive chat assistant tailored to destination context.
-
-### 👥 Community & Loyalty
-- **Ask Locals Q&A Board**: Community board to post questions and receive local advice.
-- **Community Hidden Gems**: User-submitted hidden spots (with admin moderation workflow).
-- **Loyalty Rewards & Referrals**: Earn points for reviews and completing trips; unique referral links.
+### 8. 🎧 Audio Guide & Real-Time Local Pulse
+- Integrated TTS text-to-speech audio narration for destination descriptions and highlights.
+- Fetches live weather conditions (temperature, icon) and Air Quality Index (AQI) snapshots for destination coordinates.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack & Architecture
 
-- **Framework**: Flutter 3.x (Dart 3.x)
-- **Backend / Database**: Supabase (PostgreSQL + Auth + Row Level Security)
-- **AI Integration**: Groq API (`llama-3.3-70b-versatile`)
-- **State Management & Architecture**: Provider + Service Pattern
-- **Local Storage / Caching**: Shared Preferences, `flutter_dotenv`
-- **Push Notifications**: `flutter_local_notifications`
-- **Maps & Geolocation**: `flutter_map` with CartoDB / OpenStreetMap tiles
-- **Web Admin**: Flutter Web + `fl_chart` + `data_table_2`
+### Tech Stack
+| Category | Technology / Package | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | Flutter (Dart SDK ^3.3.0) | Cross-platform mobile (Android & iOS) and web application |
+| **State Management** | Provider (`provider: ^6.1.2`) | Reactive state management, theme switching, and localization |
+| **Backend & Auth** | Supabase (`supabase_flutter: ^2.5.6`) | User Auth (Email/Password), PostgreSQL database with RLS policies |
+| **AI Processing** | Groq API (`http: ^1.2.1`) | High-speed REST calls to `llama-3.3-70b-versatile` AI model |
+| **Maps & Tiles** | Flutter Map (`flutter_map: ^7.0.2`, `latlong2`) | Interactive open-source maps using CartoDB Voyager and OpenStreetMap tiles |
+| **Notifications** | Local Notifications (`flutter_local_notifications: ^17.0.0`) | Local push reminders and update alerts |
+| **Local Storage** | Dotenv (`flutter_dotenv: ^5.1.0`) & Shared Preferences | Environment variables and client-side settings persistence |
+| **Admin Web UI** | Flutter Web (`fl_chart`, `data_table_2`) | Analytics, audit logging, and data moderation dashboard |
 
 ---
 
-## 📁 Project Structure
+## 📁 Codebase Architecture
 
 ```text
-VistaVoyage-Semester-Project-main/
-├── android/                   # Native Android configuration (package: com.example.tripline)
-├── assets/                    # Application logos and static assets
-├── integration_test/          # Integration & regression tests
-├── lib/                       # Main Flutter mobile app codebase
-│   ├── l10n/                  # Localization files
-│   ├── models/                # Data models (Destination, Review, etc.)
-│   ├── screens/               # App screens (Home, Detail, Trip, AI, Settings, etc.)
-│   ├── services/              # API & Data services (Supabase, Groq AI, Currency, etc.)
-│   ├── theme/                 # App color system & providers
-│   ├── utils/                 # Validators, toasts, result wrappers
-│   └── widgets/               # Reusable UI components
-├── test/                      # Unit & Widget tests
-├── tripline_admin_dashboard/  # Flutter Web Admin Dashboard sub-project
-├── pubspec.yaml               # Package definition (name: tripline)
-├── README.md                  # Project documentation
-└── data.md                    # Data architecture & reference documentation
+lib/
+├── main.dart                       # Application entry point, Supabase, Dotenv & Notification init
+├── l10n/                           # Internationalization & localization assets
+├── models/                         # Data models (DestinationModel, ReviewModel, etc.)
+│   ├── destination_model.dart
+│   └── review_model.dart
+├── services/                       # API clients, DB interfaces, & business logic
+│   ├── ai_service.dart             # Groq AI Llama 3.3 integration client
+│   ├── audio_tour_service.dart     # Text-to-speech audio guide narration
+│   ├── currency_service.dart      # Real-time / fallback currency converter
+│   ├── local_pulse_service.dart    # Air quality and safety metrics API
+│   ├── login_guard.dart            # Client-side lockout protection service
+│   ├── notification_service.dart   # Push notification manager
+│   ├── supabase_data_service.dart  # Supabase database queries & CRUD operations
+│   ├── supabase_service.dart       # Supabase initialization wrapper
+│   ├── visa_checklist_service.dart # Visa requirement lookup & auto packing list generator
+│   └── weather_service.dart        # Weather API service
+├── theme/                          # Design tokens, AppColors, ThemeProvider, LocaleProvider
+│   ├── app_colors.dart
+│   ├── locale_provider.dart
+│   └── theme_provider.dart
+├── utils/                          # Helper classes and UI utilities
+│   ├── app_toast.dart
+│   ├── result.dart
+│   └── validators.dart
+├── widgets/                        # Reusable UI widgets
+│   ├── change_password_dialog.dart
+│   ├── destination_card.dart
+│   └── vista_logo.dart
+└── screens/                        # 26 Screen implementations
+    ├── admin_screen.dart
+    ├── ai_screen.dart
+    ├── detail_screen.dart
+    ├── favorites_screen.dart
+    ├── home_screen.dart
+    ├── landmark_scan_screen.dart
+    ├── login_screen.dart
+    ├── main_shell.dart
+    ├── map_screen.dart
+    ├── map_screen_tab.dart
+    ├── notifications_screen.dart
+    ├── onboarding_screen.dart
+    ├── privacy_policy_screen.dart
+    ├── profile_screen.dart
+    ├── qr_scan_screen.dart
+    ├── settings_menu.dart
+    ├── settings_screen.dart
+    ├── signup_screen.dart
+    ├── splash_screen.dart
+    ├── support_screen.dart
+    ├── terms_screen.dart
+    ├── travel_stats_screen.dart
+    ├── trip_blueprint_screen.dart
+    ├── trip_buddies_screen.dart
+    ├── trip_detail_screen.dart
+    ├── trip_journal_screen.dart
+    └── trip_planner_screen.dart
+
+tripline_admin_dashboard/            # Standalone Web Admin Dashboard project
+├── lib/
+│   ├── main.dart
+│   ├── screens/                    # Admin Login, Dashboard, Audit Log, Moderation, Manage Destinations
+│   ├── services/                   # Admin Auth & Data services
+│   └── theme/                      # Web dashboard styling
+└── pubspec.yaml
 ```
 
 ---
 
-## 🖥️ Web Admin Dashboard
+## 🗺️ System Architecture & Navigation Route Map
 
-The project includes a separate Flutter Web Admin Dashboard (`tripline_admin_dashboard/`) providing:
-- **Moderation Queue**: Review and approve/reject user-submitted community Hidden Gems.
-- **Destination Management**: Add and manage global destinations.
-- **Audit Logging**: System audit log of admin activities.
+### 🏗️ High-Level System Architecture
+
+```mermaid
+graph TD
+    User([📱 Mobile User / Traveler]) -->|HTTPS / REST| MobileApp[Tripline Flutter App]
+    Admin([🖥️ Admin Moderator]) -->|HTTPS / Web| AdminWeb[Tripline Web Admin Dashboard]
+
+    subgraph Backend & Services
+        MobileApp -->|Auth & Database Queries| Supabase[(Supabase PostgreSQL Database)]
+        AdminWeb -->|Moderation & Audit Logs| Supabase
+        MobileApp -->|AI Prompts / Itinerary Generation| GroqAPI[Groq AI Cloud - Llama 3.3 70B]
+        MobileApp -->|Air Quality & Weather| WeatherAPI[Open-Meteo & Air Quality API]
+        MobileApp -->|Map Tiles| CartoDB[CartoDB / OpenStreetMap Services]
+    end
+```
 
 ---
 
-## 🚀 Getting Started
+### 🔄 Navigation & Route Map
+
+```mermaid
+graph TD
+    A[Splash Screen] -->|First Run| B[Onboarding]
+    A -->|Onboarding Done & Signed Out| C[Login Screen]
+    A -->|Authenticated| D[Main Shell / Home Screen]
+
+    B --> C
+    C --> E[Signup Screen]
+    
+    D --> F[Destination Detail Screen]
+    D --> G[AI Assistant Chat]
+    D --> H[Trip Planner Screen]
+    D --> I[Favorites Screen]
+    D --> J[Map Screen]
+    D --> K[Profile / Settings Screen]
+
+    F --> L[Ask AI for Itinerary]
+    F --> M[View Interactive Map]
+    F --> N[Write Review / Ask Locals Q&A]
+    F --> O[Submit Hidden Gem]
+
+    H --> P[Trip Detail Screen]
+    P --> Q[Expense Tracker]
+    P --> R[Trip Journal Log]
+    P --> S[Generate AI Trip Blueprint]
+    P --> T[Trip Buddy Matcher]
+    P --> U[Share via QR Code]
+```
+
+---
+
+## 🎨 Design System & UI Specifications
+
+The application uses a refined, modern travel color system defined in [app_colors.dart](file:///c:/Users/hp/Downloads/VistaVoyage-Semester-Project-main/VistaVoyage-Semester-Project-main/lib/theme/app_colors.dart):
+
+- **Primary Brand**: Deep Navy (`#0F172A`), Slate Blue (`#1E293B`)
+- **Accent & Luxury**: Horizon Gold (`#D97706`), Warm Amber (`#F59E0B`)
+- **Card Tint & Surface**: Soft Gray (`#F8FAFC`), Pure White (`#FFFFFF`)
+- **Typography**: Playfair Display (Headings) & Nunito / Poppins (Body Text)
+- **Gradients**: Custom `darkGradient` and glassmorphism frosted overlays.
+
+---
+
+## 🚀 Local Development Setup
 
 ### Prerequisites
-- Flutter SDK `>=3.3.0`
-- Dart SDK `>=3.3.0`
-- Android Studio / VS Code with Flutter extension
+- Flutter SDK `^3.3.0` or latest stable version.
+- Dart SDK `^3.3.0`.
+- Android Studio / VS Code with Flutter extensions.
 
-### Installation
+### Installation Steps
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd VistaVoyage-Semester-Project-main
+   git clone https://github.com/QaswarSarfrazcodes/tripline-travel-app.git
+   cd tripline-travel-app
    ```
 
-2. **Setup Environment Variables**:
-   Create a `.env` file in the root directory:
-   ```env
-   SUPABASE_URL=https://your-supabase-url.supabase.co
-   SUPABASE_ANON_KEY=your-supabase-anon-key
-   GROQ_API_KEY=your-groq-api-key
-   ```
-
-3. **Install Dependencies**:
+2. **Install Flutter dependencies**:
    ```bash
    flutter pub get
+   ```
+
+3. **Configure Environment Variables**:
+   Create a `.env` file in the root directory:
+   ```env
+   SUPABASE_URL=https://<your-supabase-project>.supabase.co
+   SUPABASE_ANON_KEY=<your-supabase-anon-key>
+   GROQ_API_KEY=<your-groq-api-key>
    ```
 
 4. **Run Unit & Widget Tests**:
@@ -157,25 +233,24 @@ The project includes a separate Flutter Web Admin Dashboard (`tripline_admin_das
    flutter test
    ```
 
-5. **Run the App**:
+5. **Run the Mobile App**:
    ```bash
    flutter run
    ```
 
----
-
-## 🚀 Ongoing Improvements & Future Enhancements
-
-The project is actively being developed and enhanced. Planned roadmap items and continuous improvements include:
-
-- 🔄 **Continuous UI/UX Polish**: Ongoing refinements to micro-animations, theme transitions, and responsive layouts across all screen sizes.
-- ⚡ **Offline Data Syncing**: Enhancing local caching for offline itinerary edits with background cloud sync upon reconnection.
-- 🤖 **Advanced AI Features**: Adding multi-day custom activity preferences, budget-constrained routing, and voice-assisted travel prompts.
-- 🌐 **Expanded Localization**: Extending multi-language support (Urdu, French, Spanish) across all app flows.
-- 📊 **Enhanced Admin Analytics**: Adding deeper user engagement charts and automated moderation tools in the Web Dashboard.
+6. **Run the Web Admin Dashboard**:
+   ```bash
+   cd tripline_admin_dashboard
+   flutter pub get
+   flutter run -d chrome
+   ```
 
 ---
 
-## 👥 Team
+## 📄 Ongoing Improvements & Future Enhancements
 
-Built with ❤️ as a Semester Project.
+- 🔄 **Continuous UI/UX Polish**: Ongoing micro-animation refinements and dark mode optimizations across all screens.
+- ⚡ **Offline Data Syncing**: Enhancing local caching for offline itinerary edits with automatic cloud sync upon reconnection.
+- 🤖 **Advanced AI Features**: Incorporating multi-city travel routing, budget constraint sliders, and voice-assisted itinerary generation.
+- 🌐 **Expanded Localization**: Expanding localization support (Urdu, French, Spanish) across all app flows.
+- 📊 **Enhanced Admin Analytics**: Introducing engagement visualization charts and automated content moderation tools in the Web Dashboard.
