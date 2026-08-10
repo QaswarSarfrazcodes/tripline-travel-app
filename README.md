@@ -1,4 +1,4 @@
-# 🧭 Tripline — Smart AI Travel Ecosystem
+# 🧭 Tripline (Smart AI Travel Ecosystem)
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
 [![State Management](https://img.shields.io/badge/State-Provider-blue)](https://pub.dev/packages/provider)
