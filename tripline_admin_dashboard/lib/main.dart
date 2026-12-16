@@ -5,10 +5,10 @@ import 'screens/admin_login_screen.dart';
 import 'screens/dashboard_shell.dart';
 import 'theme/admin_theme.dart';
 
-// Supabase credentials — same as your mobile app .env
-const _supabaseUrl = 'https://qieqfinzunytmdulyyko.supabase.co';
-const _supabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZXFmaW56dW55dG1kdWx5eWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3Nzg1MTAsImV4cCI6MjA5MzM1NDUxMH0.lwieWngZ1DoBueCwHAzqoNvnxKpg0amH-XDrxGKkkxU';
+// Supabase credentials are passed at build time, never committed:
+// flutter run -d chrome --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
+const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

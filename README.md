@@ -242,7 +242,9 @@ The application uses a refined, modern travel color system defined in [app_color
    ```bash
    cd tripline_admin_dashboard
    flutter pub get
-   flutter run -d chrome
+   flutter run -d chrome \
+     --dart-define=SUPABASE_URL=your_supabase_url \
+     --dart-define=SUPABASE_ANON_KEY=your_anon_key
    ```
 
 ---
