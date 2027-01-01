@@ -469,10 +469,13 @@ class SupabaseDataService {
     }
   }
 
-  Future<void> awardPoints(int amount) async {
+  /// Returns true only the first time a finished trip is claimed.
+  Future<bool> completeTrip(String tripId) async {
     try {
-      await _db.rpc('increment_user_points', params: {'p_user_id': _uid, 'p_amount': amount});
-    } catch (_) {}
+      return await _db.rpc('complete_trip', params: {'p_trip': tripId}) == true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> recordReferral(String referrerCode) async {
@@ -480,7 +483,6 @@ class SupabaseDataService {
       final referrer = await _db.from('profiles').select('id').eq('referral_code', referrerCode).maybeSingle();
       if (referrer == null) return;
       await _db.from('referrals').insert({'referrer_id': referrer['id'], 'referred_user_id': _uid});
-      await _db.rpc('increment_user_points', params: {'p_user_id': referrer['id'], 'p_amount': 100});
     } catch (_) {}
   }
 

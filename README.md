@@ -7,7 +7,7 @@
 [![Database](https://img.shields.io/badge/Database-PostgreSQL%20RLS-blue?logo=postgresql)](https://postgresql.org)
 [![License](https://img.shields.io/badge/License-Proprietary-red)]()
 
-A state-of-the-art, production-ready cross-platform travel application ecosystem. Tripline provides 8 core intelligent travel planning features, user authentication with brute-force protection, cloud-synced favorites, interactive offline map tiles, digital travel journaling, expense cost-splitting, trip buddy matching, and a Web Admin Dashboard for moderation and system audit logging.
+A cross-platform Flutter travel application ecosystem. Tripline provides 8 travel planning features, user authentication with brute-force protection, cloud-synced favorites, interactive map tiles, digital travel journaling, expense cost-splitting, trip buddy matching, and a Web Admin Dashboard for moderation and system audit logging.
 
 ---
 
@@ -190,7 +190,7 @@ graph TD
 
 ## 🎨 Design System & UI Specifications
 
-The application uses a refined, modern travel color system defined in [app_colors.dart](file:///c:/Users/hp/Downloads/VistaVoyage-Semester-Project-main/VistaVoyage-Semester-Project-main/lib/theme/app_colors.dart):
+The application uses a refined, modern travel color system defined in [app_colors.dart](lib/theme/app_colors.dart):
 
 - **Primary Brand**: Deep Navy (`#0F172A`), Slate Blue (`#1E293B`)
 - **Accent & Luxury**: Horizon Gold (`#D97706`), Warm Amber (`#F59E0B`)
@@ -242,13 +242,17 @@ The application uses a refined, modern travel color system defined in [app_color
    ```bash
    cd tripline_admin_dashboard
    flutter pub get
-   flutter run -d chrome
+   flutter run -d chrome \
+     --dart-define=SUPABASE_URL=https://<your-supabase-project>.supabase.co \
+     --dart-define=SUPABASE_ANON_KEY=<your-supabase-anon-key>
    ```
 
 ---
 
-## 📄 Ongoing Improvements & Future Enhancements
+## ⚠️ Limitations & Planned Improvements
 
+- **LLM itinerary verification**: AI-generated itineraries are currently unverified against real-world POI coordinates or opening hours; planned work adds an OpenStreetMap verification pass to measure and reduce itinerary hallucinations.
+- **Database security**: Ensure Row Level Security (RLS) is enabled on every Supabase table before production deployment.
 - 🔄 **Continuous UI/UX Polish**: Ongoing micro-animation refinements and dark mode optimizations across all screens.
 - ⚡ **Offline Data Syncing**: Enhancing local caching for offline itinerary edits with automatic cloud sync upon reconnection.
 - 🤖 **Advanced AI Features**: Incorporating multi-city travel routing, budget constraint sliders, and voice-assisted itinerary generation.

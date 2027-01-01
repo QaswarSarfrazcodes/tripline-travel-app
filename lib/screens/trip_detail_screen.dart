@@ -325,9 +325,15 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                         icon: const Icon(Icons.verified, size: 18, color: AppColors.gold),
                         label: const Text('Complete (+50 pts)', style: TextStyle(fontFamily: 'Nunito', fontSize: 12)),
                         onPressed: () async {
-                          await SupabaseDataService().awardPoints(50);
+                          final awarded = await SupabaseDataService().completeTrip(trip['id'] as String);
                           if (context.mounted) {
-                            AppToast.show(context, 'Trip Completed! +50 Points awarded!', type: ToastType.success);
+                            AppToast.show(
+                              context,
+                              awarded
+                                  ? 'Trip completed! +50 points awarded.'
+                                  : 'Points are given once, after the trip end date.',
+                              type: awarded ? ToastType.success : ToastType.error,
+                            );
                           }
                         },
                         style: OutlinedButton.styleFrom(

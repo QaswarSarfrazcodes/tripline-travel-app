@@ -2,16 +2,16 @@
 // Uses Groq's currently-active multimodal model. NOTE: llama-3.2-90b-vision-preview
 // (originally spec'd) was deprecated by Groq on 2025-04-14, and its suggested
 // replacement llama-4-scout-17b-16e-instruct was itself deprecated 2026-07-17.
-// qwen/qwen3.6-27b is Groq's current recommended multimodal replacement as of
+// qwen/qwen3.8-27b is Groq's current recommended multimodal replacement as of
 // this writing (console.groq.com/docs/deprecations) — re-verify before shipping,
 // since Groq model names change and "Preview" models can be discontinued fast.
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'groq_endpoint.dart';
 import 'package:http/http.dart' as http;
 
 class LandmarkScannerService {
-  static const _model = 'qwen/qwen3.6-27b';
+  static const _model = 'qwen/qwen3.8-27b';
 
   static Future<String> identifyLandmark(File image, {http.Client? client}) async {
     final c = client ?? http.Client();
@@ -20,10 +20,10 @@ class LandmarkScannerService {
     try {
       final response = await c
           .post(
-            Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
+            groqEndpoint().uri,
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': 'Bearer ${dotenv.env['GROQ_API_KEY']}',
+              'Authorization': 'Bearer ${groqEndpoint().token}',
             },
             body: jsonEncode({
               'model': _model,

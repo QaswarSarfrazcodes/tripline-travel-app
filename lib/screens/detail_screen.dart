@@ -346,9 +346,9 @@ class _DetailScreenState extends State<DetailScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.primary.withOpacity(0.15)),
+                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
                     boxShadow: [
-                      BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 8),
+                      BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 8),
                     ],
                   ),
                   child: Column(
@@ -788,7 +788,6 @@ class _DetailScreenState extends State<DetailScreen> {
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           ElevatedButton(onPressed: () async {
             await SupabaseDataService().addReview(destId, rating, commentCtrl.text.trim());
-            await SupabaseDataService().awardPoints(20);
             if (ctx.mounted) Navigator.pop(ctx);
             if (mounted) {
               AppToast.show(context, 'Review submitted (+20 Points)!', type: ToastType.success);

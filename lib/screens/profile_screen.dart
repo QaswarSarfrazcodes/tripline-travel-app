@@ -126,7 +126,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
+                  gradient: const LinearGradient(
                     colors: [AppColors.primary, AppColors.primaryDark],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -152,7 +152,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           const SizedBox(height: 2),
                           Text(
                             'Earn points by writing reviews (+20), completing trips (+50), & referrals (+100)!',
-                            style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 11),
+                            style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 11),
                           ),
                         ],
                       ),

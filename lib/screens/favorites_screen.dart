@@ -145,7 +145,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     ),
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
-                      BoxShadow(color: AppColors.gold.withOpacity(0.3), blurRadius: 8, offset: const Offset(0, 4)),
+                      BoxShadow(color: AppColors.gold.withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 4)),
                     ],
                   ),
                   child: Row(

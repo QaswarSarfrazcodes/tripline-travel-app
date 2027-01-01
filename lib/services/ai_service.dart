@@ -3,17 +3,11 @@
 // Called by AiScreen to generate travel itineraries and answer questions.
 
 import 'dart:convert';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'groq_endpoint.dart';
 import 'package:http/http.dart' as http;
 import '../models/destination_model.dart';
 
 class AiService {
-  static String get _apiKey => dotenv.env['GROQ_API_KEY']!;
-
-  // Groq's OpenAI-compatible endpoint
-  static const _endpoint =
-      'https://api.groq.com/openai/v1/chat/completions';
-
   // Model — llama3-8b-8192 was decommissioned by Groq; this is their
   // current recommended fast/free model as of the console quickstart.
   static const _model = 'openai/gpt-oss-120b';
@@ -26,10 +20,10 @@ class AiService {
     try {
       final response = await _client
           .post(
-            Uri.parse(_endpoint),
+            groqEndpoint().uri,
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': 'Bearer $_apiKey',
+              'Authorization': 'Bearer ${groqEndpoint().token}',
             },
             body: jsonEncode({
               'model': _model,
@@ -83,10 +77,10 @@ class AiService {
     try {
       final response = await _client
           .post(
-            Uri.parse(_endpoint),
+            groqEndpoint().uri,
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': 'Bearer $_apiKey',
+              'Authorization': 'Bearer ${groqEndpoint().token}',
             },
             body: jsonEncode({
               'model': _model,

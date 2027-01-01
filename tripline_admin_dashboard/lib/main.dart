@@ -5,17 +5,25 @@ import 'screens/admin_login_screen.dart';
 import 'screens/dashboard_shell.dart';
 import 'theme/admin_theme.dart';
 
-// Supabase credentials — same as your mobile app .env
-const _supabaseUrl = 'https://qieqfinzunytmdulyyko.supabase.co';
-const _supabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZXFmaW56dW55dG1kdWx5eWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3Nzg1MTAsImV4cCI6MjA5MzM1NDUxMH0.lwieWngZ1DoBueCwHAzqoNvnxKpg0amH-XDrxGKkkxU';
+// Pass credentials at build/run time via --dart-define:
+//   flutter run -d chrome \
+//     --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+//     --dart-define=SUPABASE_ANON_KEY=your_supabase_anon_key
+const _supabaseUrl = String.fromEnvironment(
+  'SUPABASE_URL',
+  defaultValue: 'https://placeholder.supabase.co',
+);
+const _supabaseAnonKey = String.fromEnvironment(
+  'SUPABASE_ANON_KEY',
+  defaultValue: 'placeholder-anon-key',
+);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
     url: _supabaseUrl,
-    anonKey: _supabaseAnonKey,
+    publishableKey: _supabaseAnonKey,
   );
 
   runApp(const AdminDashboardApp());
@@ -24,9 +32,17 @@ Future<void> main() async {
 class AdminDashboardApp extends StatelessWidget {
   const AdminDashboardApp({super.key});
 
+  Session? _currentSessionOrNull() {
+    try {
+      return Supabase.instance.client.auth.currentSession;
+    } catch (_) {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final session = Supabase.instance.client.auth.currentSession;
+    final session = _currentSessionOrNull();
 
     return MaterialApp(
       title: 'Tripline Web Admin Dashboard',
